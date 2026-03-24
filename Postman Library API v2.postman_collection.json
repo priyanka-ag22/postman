@@ -1,0 +1,499 @@
+{
+  "info": {
+    "_postman_id": "ceafce21-6f7f-4c4a-98ea-7f79b80598a9",
+    "name": "Postman Library API v2",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "52867924",
+    "_collection_link": "https://go.postman.co/collection/52867924-ceafce21-6f7f-4c4a-98ea-7f79b80598a9?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "get books",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://library-api.postmanlabs.com/books",
+          "protocol": "https",
+          "host": [
+            "library-api",
+            "postmanlabs",
+            "com"
+          ],
+          "path": [
+            "books"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "get fiction books",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://library-api.postmanlabs.com/books?genre=fiction&checkedOut=false",
+          "protocol": "https",
+          "host": [
+            "library-api",
+            "postmanlabs",
+            "com"
+          ],
+          "path": [
+            "books"
+          ],
+          "query": [
+            {
+              "key": "genre",
+              "value": "fiction"
+            },
+            {
+              "key": "checkedOut",
+              "value": "false",
+              "type": "text"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "get book by id",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/books/:id",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "books",
+            ":id"
+          ],
+          "variable": [
+            {
+              "key": "id",
+              "value": "13fb6618-50ed-4ab6-a1b2-6a252ce2f811"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "add book",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// save the \"id\" value from the response to a variable named \"id\"\r",
+              "const id = pm.response.json().id\r",
+              "// save the id as a collection variable named \"id\"\r",
+              "pm.collectionVariables.set(\"id\", id)"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "api-key",
+            "value": "postmanrulz",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"title\": \"To alive a Mockingbird\",\r\n  \"author\": \"Harper Lee\",\r\n  \"genre\": \"fiction\",\r\n  \"yearPublished\": 1960\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/books",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "books"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "checkout a book",
+      "request": {
+        "auth": {
+          "type": "apikey",
+          "apikey": [
+            {
+              "key": "value",
+              "value": "postmanrulz",
+              "type": "string"
+            },
+            {
+              "key": "key",
+              "value": "api-key",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "api-key",
+            "value": "{{apiKey}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \r\n  \"checkedOut\": true \r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/books/:id",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "books",
+            ":id"
+          ],
+          "variable": [
+            {
+              "key": "id",
+              "value": "{{id}}"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "delete a book",
+      "request": {
+        "auth": {
+          "type": "apikey",
+          "apikey": [
+            {
+              "key": "value",
+              "value": "postmanrulz",
+              "type": "string"
+            },
+            {
+              "key": "key",
+              "value": "api-key",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "api-key",
+            "value": "postmanrulz",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/books/:id",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "books",
+            ":id"
+          ],
+          "variable": [
+            {
+              "key": "id",
+              "value": "13fb6618-50ed-4ab6-a1b2-6a252ce2f811"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "skillcheck",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// Extract actorName (preferred) or fall back to author, then store as collection variable `favoriteActor`",
+              "let favoriteActor;",
+              "",
+              "try {",
+              "  const json = pm.response.json();",
+              "  favoriteActor = json?.actorName || json?.author;",
+              "} catch (e) {",
+              "  // Non-JSON response; leave favoriteActor undefined",
+              "}",
+              "",
+              "pm.test(\"favoriteActor can be derived from response\", function () {",
+              "  pm.expect(favoriteActor, \"actorName or author must exist in response\").to.exist;",
+              "});",
+              "",
+              "if (favoriteActor) {",
+              "  pm.collectionVariables.set(\"favoriteActor\", favoriteActor);",
+              "}",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "apikey",
+          "apikey": [
+            {
+              "key": "value",
+              "value": "skillcheck",
+              "type": "string"
+            },
+            {
+              "key": "key",
+              "value": "student-expert",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "api-key",
+            "value": "postmanrulz"
+          },
+          {
+            "key": "api_key",
+            "value": "skillcheck",
+            "disabled": true
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Vivaah\",\n  \"author\": \"Shahid Kapoor\",\n  \"genre\": \"Romance\",\n  \"yearPublished\": 2006\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/books",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "books"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "skill check",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "// Set actorName from response into collection variable favoriteActor",
+              "let json;",
+              "try {",
+              "    json = pm.response.json();",
+              "} catch (e) {",
+              "    json = null;",
+              "}",
+              "",
+              "if (json && json.data && typeof json.data.actorName === \"string\") {",
+              "    pm.collectionVariables.set(\"favoriteActor\", json.data.actorName);",
+              "}",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "apikey",
+          "apikey": [
+            {
+              "key": "key",
+              "value": "student-expert",
+              "type": "string"
+            },
+            {
+              "key": "value",
+              "value": "skillcheck",
+              "type": "string"
+            },
+            {
+              "key": "in",
+              "value": "header",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Api-Key",
+            "value": "skillcheck"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"actorName\": \"Leonardo DiCaprio\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://postman-echo.com/post?movieName=Inception",
+          "protocol": "https",
+          "host": [
+            "postman-echo",
+            "com"
+          ],
+          "path": [
+            "post"
+          ],
+          "query": [
+            {
+              "key": "movieName",
+              "value": "Inception"
+            }
+          ]
+        },
+        "description": "Generated from cURL: curl --location 'https://postman-echo.com/post?movieName=Inception' \\\n--header 'Content-Type: application/json' \\\n--header 'X-Api-Key: skillcheck' \\\n--data '{\"actorName\":\"Leonardo DiCaprio\"}'"
+      },
+      "response": []
+    },
+    {
+      "name": "Create Collection (Postman API)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "disabled": false
+          },
+          {
+            "key": "X-Api-Key",
+            "value": "{{postman_api_key}}",
+            "disabled": false
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"collection\":{\"info\":{\"name\":\"Student Expert Submission\",\"schema\":\"https://schema.getpostman.com/json/collection/v2.1.0/collection.json\"},\"item\":[]}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.getpostman.com/collections",
+          "protocol": "https",
+          "host": [
+            "api",
+            "getpostman",
+            "com"
+          ],
+          "path": [
+            "collections"
+          ]
+        },
+        "description": "Generated from cURL: curl --location 'https://api.getpostman.com/collections' \\\n--header 'Content-Type: application/json' \\\n--header 'X-Api-Key: {{postman_api_key}}' \\\n--data '{\"collection\":{\"info\":{\"name\":\"Student Expert Submission\",\"schema\":\"https://schema.getpostman.com/json/collection/v2.1.0/collection.json\"},\"item\":[]}}'"
+      },
+      "response": []
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "id",
+      "value": ""
+    },
+    {
+      "key": "skillcheckBaseUrl",
+      "value": ""
+    },
+    {
+      "key": "favoriteActor",
+      "value": ""
+    },
+    {
+      "key": "submission",
+      "value": ""
+    }
+  ]
+}
